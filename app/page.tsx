@@ -1,8 +1,8 @@
+import Link from "next/link";
 import {
   ArrowRight,
   MapPin,
   Search,
-  Sprout,
 } from "lucide-react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
@@ -20,18 +20,17 @@ export default function HomePage() {
       <main>
         <section className="mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
           <div className="max-w-2xl">
-            <p className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-garden">
-              <Sprout className="size-4" />
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
               Good food, closer to home.
             </p>
 
             <h1 className="max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight text-soil sm:text-5xl md:text-[3.5rem]">
-              See what&apos;s growing nearby.
+              See what&apos;s being shared nearby.
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
-              Share what you grow, find what your neighbours have, and keep good
-              food moving through your community.
+              Find homegrown and homemade food from people around you, or share
+              what you have with your village.
             </p>
           </div>
 
@@ -44,13 +43,13 @@ export default function HomePage() {
 
               <Input
                 className="h-12 bg-paper pl-11"
-                placeholder="Search food nearby..."
-                aria-label="Search food nearby"
+                placeholder="Search your village..."
+                aria-label="Search your village"
               />
             </div>
 
             <Button className="h-12 px-5">
-              Explore nearby
+              Explore your village
               <ArrowRight />
             </Button>
           </div>
@@ -61,7 +60,7 @@ export default function HomePage() {
               aria-hidden="true"
             />
 
-            <span>Your community</span>
+            <span>Your village</span>
 
             <span aria-hidden="true">·</span>
 
@@ -72,21 +71,21 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-5 pb-12 md:px-8">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-garden">
-                What&apos;s nearby
+              <p className="mb-1 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
+                Your village
               </p>
 
               <h2 className="text-3xl font-semibold tracking-tight">
-                Fresh around you
+                Shared nearby
               </h2>
             </div>
 
-            <a
+            <Link
               href="/explore"
               className="hidden text-sm font-semibold text-garden hover:underline sm:block"
             >
               View all
-            </a>
+            </Link>
           </div>
 
           <ListingGrid listings={mockListings} />

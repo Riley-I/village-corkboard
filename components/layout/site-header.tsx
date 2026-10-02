@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Plus, Sprout } from "lucide-react";
+import { Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   return (
@@ -9,14 +10,18 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2 text-garden"
-          aria-label="GrownHere home"
+          className="flex items-center text-garden"
+          aria-label="Village Food Trade home"
         >
-          <Sprout className="size-6" strokeWidth={2.2} />
+          <div className="flex flex-col leading-none">
+            <span className="font-heading text-2xl font-semibold tracking-tight">
+              Village
+            </span>
 
-          <span className="font-heading text-2xl font-semibold tracking-tight">
-            GrownHere
-          </span>
+            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-soil/60">
+              Food Trade
+            </span>
+          </div>
         </Link>
 
         <nav
@@ -41,15 +46,13 @@ export function SiteHeader() {
             Messages
           </Link>
 
-        <Button
-            nativeButton={false}
-            render={
-                <Link href="/post">
-                <Plus />
-                Post something
-                </Link>
-            }
-            />
+          <Link
+            href="/post"
+            className={cn(buttonVariants(), "gap-2")}
+          >
+            <Plus className="size-4" />
+            Share something
+          </Link>
         </nav>
       </div>
     </header>

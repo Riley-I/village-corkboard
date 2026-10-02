@@ -16,9 +16,12 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "GrownHere | Good food, closer to home.",
+  title: {
+    default: "Village Food Trade",
+    template: "%s | Village Food Trade",
+  },
   description:
-    "A hyperlocal food exchange for sharing, trading, and discovering food grown and made in your community.",
+    "Share, trade, buy, and find homegrown and homemade food in your local community.",
 };
 
 export default function RootLayout({
