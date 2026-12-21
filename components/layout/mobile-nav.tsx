@@ -7,14 +7,23 @@ import {
   UserRound,
 } from "lucide-react";
 
-export function MobileNav() {
+type MobileNavProps = {
+  current?: "home" | "profile";
+};
+
+export function MobileNav({ current }: MobileNavProps) {
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-50 border-t bg-paper/95 backdrop-blur md:hidden"
       aria-label="Mobile navigation"
     >
       <div className="mx-auto grid max-w-lg grid-cols-5 items-end px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2">
-        <MobileNavItem href="/" icon={<Home />} label="Home" active />
+        <MobileNavItem
+          href="/"
+          icon={<Home />}
+          label="Home"
+          active={current === "home"}
+        />
 
         <MobileNavItem
           href="/explore"
@@ -43,6 +52,7 @@ export function MobileNav() {
           href="/profile"
           icon={<UserRound />}
           label="Profile"
+          active={current === "profile"}
         />
       </div>
     </nav>
@@ -63,6 +73,7 @@ function MobileNavItem({
   return (
     <Link
       href={href}
+      aria-current={active ? "page" : undefined}
       className={`flex flex-col items-center gap-1 text-[11px] font-medium ${
         active ? "text-garden" : "text-muted-foreground"
       }`}

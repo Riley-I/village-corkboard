@@ -2,9 +2,19 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
+import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  current?: "home" | "profile";
+};
+
+const linkClass =
+  "text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-garden";
+
+export async function SiteHeader({ current }: SiteHeaderProps) {
+  const user = await getCurrentUser();
+
   return (
     <header className="border-b bg-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
@@ -22,22 +32,34 @@ export function SiteHeader() {
           className="hidden items-center gap-7 text-sm font-medium md:flex"
           aria-label="Main navigation"
         >
-          <Link className="text-garden" href="/">
+          <Link
+            className={linkClass}
+            href="/"
+            aria-current={current === "home" ? "page" : undefined}
+          >
             Home
           </Link>
 
           <Link
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className={linkClass}
             href="/explore"
           >
             Explore
           </Link>
 
           <Link
-            className="text-muted-foreground transition-colors hover:text-foreground"
+            className={linkClass}
             href="/messages"
           >
             Messages
+          </Link>
+
+          <Link
+            className={linkClass}
+            href={user ? "/profile" : "/sign-in"}
+            aria-current={current === "profile" ? "page" : undefined}
+          >
+            {user ? "Profile" : "Sign in"}
           </Link>
 
           <Link

@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Sign-in setup
+
+People sign in with an emailed link. In the Supabase dashboard, under
+Authentication > URL Configuration, add the full `/auth/confirm` address of
+every place the app runs to the redirect URLs, for example
+`http://localhost:3000/auth/confirm`.
+
+In production, also set the `SITE_URL` environment variable to the public
+address of the app, and set up custom SMTP in Supabase. Its built-in email
+service is only meant for testing.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

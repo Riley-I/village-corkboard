@@ -16,7 +16,7 @@ import { mockListings } from "@/data/mock-listings";
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-8">
-      <SiteHeader />
+      <SiteHeader current="home" />
 
       <main>
         <section className="mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
@@ -95,7 +95,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <MobileNav />
+      <MobileNav current="home" />
     </div>
   );
 }
