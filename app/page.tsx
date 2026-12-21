@@ -20,26 +20,26 @@ export default function HomePage() {
       <SiteHeader current="home" />
 
       <main>
-        <section className="relative mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
+        <section className="relative mx-auto max-w-6xl px-4 pb-8 pt-8 md:px-8 md:pb-10 md:pt-14">
           <Image
             src="/brand/mark.webp"
             alt=""
             width={256}
             height={256}
             priority
-            className="pointer-events-none absolute right-8 top-10 hidden w-56 -rotate-3 lg:block xl:w-64"
+            className="pointer-events-none absolute right-8 top-10 hidden w-52 lg:block xl:w-60"
           />
 
           <div className="max-w-2xl">
-            <p className="mb-3 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
+            <p className="mb-3 font-mono text-sm text-plum">
               Grown, made and traded by your neighbours.
             </p>
 
-            <h1 className="max-w-xl text-4xl font-bold leading-[1.05] text-soil sm:text-5xl md:text-[3.5rem]">
+            <h1 className="max-w-xl text-[1.75rem] font-bold leading-[1.15] md:text-[2.5rem]">
               See what&apos;s on the board nearby.
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-xl text-base leading-6 text-muted-foreground">
               Buy, sell and trade local food, plants and handmade goods. Deal
               directly with people your community vouches for.
             </p>
@@ -59,8 +59,8 @@ export default function HomePage() {
               />
             </div>
 
-            <Button className="h-12 px-5">
-              Explore your village
+            <Button size="lg">
+              Browse your village
               <ArrowRight />
             </Button>
           </div>
@@ -81,21 +81,21 @@ export default function HomePage() {
 
         <GoodNeighbourSection />
 
-        <section className="mx-auto max-w-6xl px-5 py-12 md:px-8">
+        <section className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-1 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
+              <p className="mb-1 font-mono text-sm text-plum">
                 Your village
               </p>
 
-              <h2 className="text-3xl font-bold">
+              <h2 className="text-[1.375rem] font-bold leading-[1.25] md:text-[1.75rem]">
                 On the board
               </h2>
             </div>
 
             <Link
-              href="/explore"
-              className="hidden text-sm font-semibold text-garden hover:underline sm:block"
+              href="/browse"
+              className="hidden min-h-11 items-center text-base font-semibold text-garden underline-offset-4 hover:underline sm:inline-flex"
             >
               View all
             </Link>

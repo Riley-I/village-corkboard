@@ -77,7 +77,7 @@ export function ProfileForm({
         name="villageId"
         defaultValue={values.villageId}
         aria-describedby="village-hint"
-        className="mt-2 h-12 w-full rounded-xl border border-input bg-paper px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm"
+        className="mt-2 h-12 w-full rounded-xl border border-input bg-paper px-4 text-base"
       >
         <option value="">Choose a community</option>
 

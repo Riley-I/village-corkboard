@@ -32,18 +32,18 @@ export default async function ProfilePage() {
     <div className="min-h-screen bg-background pb-24 md:pb-8">
       <SiteHeader current="profile" />
 
-      <main className="mx-auto max-w-md px-5 py-10 md:py-16">
-        <h1 className="text-4xl font-bold">
+      <main className="mx-auto max-w-md px-4 py-8 md:py-16">
+        <h1 className="text-[1.75rem] font-bold leading-[1.15] md:text-[2.5rem]">
           {isNew ? "Welcome, neighbour" : "Your profile"}
         </h1>
 
-        <p className="mt-3 leading-7 text-muted-foreground">
+        <p className="mt-3 leading-6 text-muted-foreground">
           {isNew
             ? "Tell people who you are and where you're from."
             : "This is how you appear to signed-in neighbours."}
         </p>
 
-        <div className="mt-8 rounded-xl border bg-card p-6 shadow-sm">
+        <div className="mt-6 rounded-xl border-2 border-garden/15 bg-card p-4 md:p-6">
           {loadFailed ? (
             <p role="alert" className="leading-7">
               We couldn&apos;t load your profile. Please refresh the page.

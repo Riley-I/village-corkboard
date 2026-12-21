@@ -62,10 +62,10 @@
   --sage: #a7c49a;
   --cream: #faf8f0;
   --lavender: #c9b4e3; /* Decoration only: too pale for text */
-  --plum: #5f4391; /* Darker lavender, for text and buttons */
+  --plum: #69439b; /* Deep lavender: Message buttons and links */
   --harvest: #f2d66d;
   --tomato: #e84d3c; /* Decoration only: too light for small text */
-  --soil: #0b2c22;
+  --soil: #0f3b2e; /* Same as Forest: the main text colour */
   --paper: #fffefa;
 
   /* Semantic system */
@@ -90,13 +90,15 @@
   --accent: var(--lavender);
   --accent-foreground: var(--soil);
 
-  --destructive: #b54132;
+  --destructive: #a32923; /* Deep tomato: errors and destructive actions */
 
   --border: #d9dfd2;
   --input: #6f8478;
-  --ring: var(--plum);
+  --ring: var(--garden);
 
-  --radius: 0.75rem;
+  --radius: 0.5rem; /* Corners stay within 8-12 px */
+
+  --font-heading: var(--font-sans);
 }
 
 @layer base {
@@ -112,25 +114,31 @@
     @apply bg-background text-foreground;
   }
 
+  body {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
   h1,
   h2,
   h3,
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   button,
-  a,
   input,
   textarea,
   select {
-    font-family: var(--font-sans);
+    font-family: inherit;
   }
+}
 
-  button {
-    font-family: var(--font-heading);
-  }
+/* Outside any layer, so component styles can't hide it. */
+:focus-visible {
+  outline: 3px solid var(--garden);
+  outline-offset: 3px;
 }

@@ -11,35 +11,27 @@ type SiteHeaderProps = {
 };
 
 const linkClass =
-  "text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-garden";
+  "inline-flex min-h-11 items-center text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-garden";
 
 export async function SiteHeader({ current }: SiteHeaderProps) {
   const user = await getCurrentUser();
 
   return (
     <header className="border-b-2 border-garden/10 bg-paper">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-garden"
-          aria-label="Village Corkboard home"
-        >
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-8">
+        <Link href="/" className="shrink-0">
           <Image
-            src="/brand/mark-simple.svg"
-            alt=""
-            width={40}
-            height={40}
+            src="/brand/logo-horizontal-simple.svg"
+            alt="Village Corkboard"
+            width={160}
+            height={65}
             priority
-            className="size-9 md:size-10"
+            className="h-auto w-40 md:w-44"
           />
-
-          <span className="font-heading text-xl font-bold leading-none tracking-tight md:text-2xl">
-            Village Corkboard
-          </span>
         </Link>
 
         <nav
-          className="hidden items-center gap-7 text-sm font-medium md:flex"
+          className="hidden items-center gap-7 text-base font-medium md:flex"
           aria-label="Main navigation"
         >
           <Link
@@ -50,17 +42,11 @@ export async function SiteHeader({ current }: SiteHeaderProps) {
             Home
           </Link>
 
-          <Link
-            className={linkClass}
-            href="/explore"
-          >
-            Explore
+          <Link className={linkClass} href="/browse">
+            Browse
           </Link>
 
-          <Link
-            className={linkClass}
-            href="/messages"
-          >
+          <Link className={linkClass} href="/messages">
             Messages
           </Link>
 
@@ -72,12 +58,9 @@ export async function SiteHeader({ current }: SiteHeaderProps) {
             {user ? "Profile" : "Sign in"}
           </Link>
 
-          <Link
-            href="/post"
-            className={cn(buttonVariants(), "gap-2")}
-          >
-            <Plus className="size-4" />
-            Share something
+          <Link href="/post" className={cn(buttonVariants(), "gap-2 px-4")}>
+            <Plus className="size-4" aria-hidden="true" />
+            Post a listing
           </Link>
         </nav>
       </div>

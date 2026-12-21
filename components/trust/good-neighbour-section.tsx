@@ -28,7 +28,7 @@ export function GoodNeighbourSection() {
       className="border-y-2 border-garden/10 bg-paper"
       aria-labelledby="good-neighbour-heading"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:px-8 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-8 md:py-12 lg:grid-cols-[1.6fr_1fr] lg:items-center">
         <div>
           <div className="flex items-center gap-4">
             <Image
@@ -40,20 +40,20 @@ export function GoodNeighbourSection() {
             />
 
             <div>
-              <p className="mb-1 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
+              <p className="mb-1 font-mono text-sm text-plum">
                 The Good Neighbour Record
               </p>
 
               <h2
                 id="good-neighbour-heading"
-                className="text-3xl font-bold"
+                className="text-[1.375rem] font-bold leading-[1.25] md:text-[1.75rem]"
               >
                 Know who you&apos;re trading with.
               </h2>
             </div>
           </div>
 
-          <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
+          <p className="mt-4 max-w-xl leading-6 text-muted-foreground">
             Every confirmed exchange builds your Good Neighbour Record, so you
             can buy, sell and trade with people your community trusts.
           </p>
@@ -63,9 +63,9 @@ export function GoodNeighbourSection() {
               <li key={title}>
                 <Icon className="size-6 text-garden" aria-hidden="true" />
 
-                <h3 className="mt-3 text-lg font-bold">{title}</h3>
+                <h3 className="mt-3 text-lg font-bold leading-[1.3]">{title}</h3>
 
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                <p className="mt-1 text-base leading-6 text-muted-foreground">
                   {description}
                 </p>
               </li>
@@ -74,8 +74,8 @@ export function GoodNeighbourSection() {
         </div>
 
         <figure>
-          <div className="rounded-xl border-2 border-garden/15 bg-background p-6">
-            <p className="font-heading text-xl font-bold">Maya</p>
+          <div className="rounded-xl border-2 border-garden/15 bg-background p-4 md:p-6">
+            <p className="text-lg font-bold">Maya</p>
 
             <p className="font-mono text-sm text-muted-foreground">
               Rossland · Member since 2026
@@ -105,7 +105,7 @@ export function GoodNeighbourSection() {
               {["As described", "On time", "Friendly"].map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-lg bg-lavender/45 px-3 py-1 text-soil"
+                  className="rounded-lg bg-lavender px-3 py-1 text-garden"
                 >
                   {tag}
                 </li>
