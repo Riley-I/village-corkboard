@@ -1,7 +1,19 @@
-import { Heart, MapPin } from "lucide-react";
+import { Heart, HeartHandshake, MapPin, Sprout } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import type { Listing } from "@/data/mock-listings";
+
+const exchangeLabels: Record<Listing["exchangeType"], string> = {
+  free: "Free",
+  trade: "Trade",
+  sale: "For sale",
+  open: "Open to offers",
+};
+
+const priceFormatter = new Intl.NumberFormat("en-CA", {
+  style: "currency",
+  currency: "CAD",
+});
 
 type ListingCardProps = {
   listing: Listing;
@@ -12,11 +24,15 @@ export function ListingCard({ listing }: ListingCardProps) {
 
   const typeLabel = isWanted ? "Looking for" : "Offering";
 
-  const exchangeLabel =
-    listing.exchangeType === "open"
-      ? "Open"
-      : listing.exchangeType.charAt(0).toUpperCase() +
-        listing.exchangeType.slice(1);
+  const exchangeLabel = exchangeLabels[listing.exchangeType];
+
+  const terms = [
+    listing.priceCents !== undefined &&
+      priceFormatter.format(listing.priceCents / 100),
+    listing.willTradeFor && `Will trade for ${listing.willTradeFor}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <article className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
@@ -68,9 +84,28 @@ export function ListingCard({ listing }: ListingCardProps) {
           {listing.description}
         </p>
 
-        <div className="mt-4 flex items-center gap-1.5 text-sm font-medium text-garden">
-          <MapPin className="size-4" aria-hidden="true" />
-          <span>{listing.distance} km away</span>
+        {terms && <p className="mt-3 text-sm font-semibold">{terms}</p>}
+
+        <div className="mt-4 space-y-2 border-t pt-4 text-sm font-medium">
+          <p className="flex items-center gap-1.5 text-garden">
+            {listing.isNewNeighbour ? (
+              <>
+                <Sprout className="size-4" aria-hidden="true" />
+                New here
+              </>
+            ) : (
+              <>
+                <HeartHandshake className="size-4" aria-hidden="true" />
+                Vouched for by {listing.vouchCount}{" "}
+                {listing.vouchCount === 1 ? "neighbour" : "neighbours"}
+              </>
+            )}
+          </p>
+
+          <p className="flex items-center gap-1.5 text-muted-foreground">
+            <MapPin className="size-4" aria-hidden="true" />
+            {listing.distance} km away
+          </p>
         </div>
       </div>
     </article>

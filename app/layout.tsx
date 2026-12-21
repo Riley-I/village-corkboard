@@ -17,11 +17,11 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "Village Food Trade",
-    template: "%s | Village Food Trade",
+    default: "Village Corkboard",
+    template: "%s | Village Corkboard",
   },
   description:
-    "Share, trade, buy, and find homegrown and homemade food in your local community.",
+    "Buy, sell and trade things grown and made by your neighbours. Local food, plants and handmade goods, close to home.",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
       className={cn(
         "h-full antialiased",
         dmSans.variable,

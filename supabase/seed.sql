@@ -1,5 +1,5 @@
 -- ============================================================
--- Village Food Trade
+-- Village Corkboard
 -- Local development seed data
 -- ============================================================
 
@@ -42,4 +42,7 @@ values
   ('Meat', 'meat'),
   ('Plants & Seeds', 'plants-seeds'),
   ('Prepared Foods', 'prepared-foods'),
-  ('Other', 'other');
+  ('Handmade Goods', 'handmade-goods'),
+  ('Other', 'other')
+-- Some categories are already added by migrations.
+on conflict do nothing;

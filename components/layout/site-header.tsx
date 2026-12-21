@@ -11,17 +11,11 @@ export function SiteHeader() {
         <Link
           href="/"
           className="flex items-center text-garden"
-          aria-label="Village Food Trade home"
+          aria-label="Village Corkboard home"
         >
-          <div className="flex flex-col leading-none">
-            <span className="font-heading text-2xl font-semibold tracking-tight">
-              Village
-            </span>
-
-            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.22em] text-soil/60">
-              Food Trade
-            </span>
-          </div>
+          <span className="font-heading text-2xl font-semibold tracking-tight">
+            Village Corkboard
+          </span>
         </Link>
 
         <nav

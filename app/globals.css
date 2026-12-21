@@ -35,7 +35,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* GrownHere brand colours */
+  /* Village Corkboard brand colours */
   --color-garden: var(--garden);
   --color-sage: var(--sage);
   --color-cream: var(--cream);
@@ -55,7 +55,7 @@
 }
 
 :root {
-  /* GrownHere palette */
+  /* Village Corkboard palette */
   --garden: #365b3c;
   --sage: #9daf91;
   --cream: #f6f1e7;

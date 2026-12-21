@@ -8,6 +8,7 @@ import {
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ListingGrid } from "@/components/listings/listing-grid";
+import { GoodNeighbourSection } from "@/components/trust/good-neighbour-section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { mockListings } from "@/data/mock-listings";
@@ -21,16 +22,16 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
           <div className="max-w-2xl">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
-              Good food, closer to home.
+              Grown, made and traded by your neighbours.
             </p>
 
             <h1 className="max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight text-soil sm:text-5xl md:text-[3.5rem]">
-              See what&apos;s being shared nearby.
+              See what&apos;s on the board nearby.
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
-              Find homegrown and homemade food from people around you, or share
-              what you have with your village.
+              Buy, sell and trade local food, plants and handmade goods. Deal
+              directly with people your community vouches for.
             </p>
           </div>
 
@@ -68,7 +69,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pb-12 md:px-8">
+        <GoodNeighbourSection />
+
+        <section className="mx-auto max-w-6xl px-5 py-12 md:px-8">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="mb-1 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
@@ -76,7 +79,7 @@ export default function HomePage() {
               </p>
 
               <h2 className="text-3xl font-semibold tracking-tight">
-                Shared nearby
+                On the board
               </h2>
             </div>
 

@@ -1,5 +1,7 @@
-export type ListingType = "offer" | "wanted";
-export type ExchangeType = "free" | "trade" | "paid" | "open";
+import type { Enums } from "@/types/database";
+
+export type ListingType = Enums<"listing_type">;
+export type ExchangeType = Enums<"exchange_type">;
 
 export type Listing = {
   id: string;
@@ -8,18 +10,25 @@ export type Listing = {
   distance: number;
   type: ListingType;
   exchangeType: ExchangeType;
+  priceCents?: number;
+  willTradeFor?: string;
+  vouchCount: number;
+  isNewNeighbour?: boolean;
   emoji: string;
 };
 
 export const mockListings: Listing[] = [
   {
-    id: "raspberries",
-    title: "Fresh raspberries",
-    description: "Picked this morning. About two baskets available.",
+    id: "tomato-seedlings",
+    title: "Tomato seedlings",
+    description: "Started from saved seed and ready to plant out.",
     distance: 0.8,
     type: "offer",
-    exchangeType: "free",
-    emoji: "🫐",
+    exchangeType: "open",
+    priceCents: 400,
+    willTradeFor: "herbs",
+    vouchCount: 5,
+    emoji: "🌱",
   },
   {
     id: "eggs",
@@ -28,6 +37,8 @@ export const mockListings: Listing[] = [
     distance: 2.3,
     type: "offer",
     exchangeType: "trade",
+    willTradeFor: "baking or firewood",
+    vouchCount: 12,
     emoji: "🥚",
   },
   {
@@ -37,6 +48,7 @@ export const mockListings: Listing[] = [
     distance: 1.6,
     type: "wanted",
     exchangeType: "open",
+    vouchCount: 3,
     emoji: "🍯",
   },
   {
@@ -45,17 +57,21 @@ export const mockListings: Listing[] = [
     description: "More tomatoes than we can eat. Mixed varieties.",
     distance: 3.1,
     type: "offer",
-    exchangeType: "trade",
+    exchangeType: "free",
+    vouchCount: 0,
+    isNewNeighbour: true,
     emoji: "🍅",
   },
   {
-    id: "sourdough",
-    title: "Sourdough loaf",
-    description: "Freshly baked this morning and ready to share.",
+    id: "knitted-toques",
+    title: "Hand-knit wool toques",
+    description: "Warm, locally made and available in three colours.",
     distance: 1.2,
     type: "offer",
-    exchangeType: "paid",
-    emoji: "🍞",
+    exchangeType: "sale",
+    priceCents: 3500,
+    vouchCount: 8,
+    emoji: "🧶",
   },
   {
     id: "garlic",
@@ -64,6 +80,7 @@ export const mockListings: Listing[] = [
     distance: 4.4,
     type: "wanted",
     exchangeType: "open",
+    vouchCount: 1,
     emoji: "🧄",
   },
 ];
