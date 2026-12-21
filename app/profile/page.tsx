@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProfileForm } from "@/app/profile/profile-form";
 import { signOut } from "@/app/sign-in/actions";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";
@@ -29,7 +30,7 @@ export default async function ProfilePage() {
   const isNew = !loadFailed && !profile.data?.display_name;
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-8">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
       <SiteHeader current="profile" />
 
       <main className="mx-auto max-w-md px-4 py-8 md:py-16">
@@ -73,6 +74,7 @@ export default async function ProfilePage() {
         </div>
       </main>
 
+      <SiteFooter />
       <MobileNav current="profile" />
     </div>
   );

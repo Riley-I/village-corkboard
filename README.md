@@ -1,47 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Village Corkboard
 
-## Getting Started
+Grown, made and traded by your neighbours.
 
-First, run the development server:
+A community noticeboard where neighbours buy, sell, trade and give away
+locally grown, made and produced goods. People pay each other directly; the
+app never handles money. Trust comes from the Good Neighbour Record: confirmed
+exchanges and vouches between neighbours.
+
+Built with Next.js, Supabase and Tailwind CSS.
+
+## Running it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` and fill in the values. To use a local
+database, run `npx supabase start` (needs Docker), which prints the local URL
+and publishable key.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Name | What it is |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The Supabase publishable key. It is safe to expose; row-level security protects the data. |
+| `SITE_URL` | The public address of the app, such as `https://example.ca`. Sign-in links point here. |
+| `CONTACT_EMAIL` | Shown on the privacy page for access and deletion requests. |
 
-## Sign-in setup
+Never put the Supabase secret or service role key in this app.
 
-People sign in with an emailed link. In the Supabase dashboard, under
-Authentication > URL Configuration, add the full `/auth/confirm` address of
-every place the app runs to the redirect URLs, for example
-`http://localhost:3000/auth/confirm`.
+## Database changes
 
-In production, also set the `SITE_URL` environment variable to the public
-address of the app, and set up custom SMTP in Supabase. Its built-in email
-service is only meant for testing.
+Migrations live in `supabase/migrations`. Before applying them to the live
+project, always check what would run:
 
-## Learn More
+```bash
+npx supabase db push --linked --dry-run
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Going live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. In Supabase, under **Authentication > URL Configuration**, set the Site
+   URL to the public address and add `https://<your domain>/auth/confirm` to
+   the redirect URLs.
+2. Under **Authentication > Emails > SMTP Settings**, set up custom SMTP.
+   Supabase's built-in email only sends to project team members.
+3. Deploy (for example on Vercel) with the environment variables above.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Brand assets
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The SVG brand kit lives in `assets/brand`. The files the site serves are in
+`public/brand`.

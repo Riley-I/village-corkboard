@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { SignInForm } from "@/app/sign-in/sign-in-form";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getCurrentUser } from "@/lib/auth";
 import { safePath } from "@/lib/safe-path";
@@ -22,7 +24,7 @@ export default async function SignInPage({
   }
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-8">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
       <SiteHeader />
 
       <main className="mx-auto max-w-md px-4 py-8 md:py-16">
@@ -49,8 +51,20 @@ export default async function SignInPage({
         <div className="mt-6 rounded-xl border-2 border-garden/15 bg-card p-4 md:p-6">
           <SignInForm next={returnTo} />
         </div>
+
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">
+          We only use your email to sign you in, and nobody else can see it.{" "}
+          <Link
+            href="/privacy"
+            className="font-semibold text-garden underline underline-offset-4"
+          >
+            Read our privacy page
+          </Link>
+          .
+        </p>
       </main>
 
+      <SiteFooter />
       <MobileNav current="profile" />
     </div>
   );

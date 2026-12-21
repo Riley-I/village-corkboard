@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ListingGrid } from "@/components/listings/listing-grid";
 import { GoodNeighbourSection } from "@/components/trust/good-neighbour-section";
@@ -16,7 +17,7 @@ import { mockListings } from "@/data/mock-listings";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-8">
+    <div className="min-h-screen bg-background pb-24 md:pb-0">
       <SiteHeader current="home" />
 
       <main>
@@ -85,12 +86,17 @@ export default function HomePage() {
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="mb-1 font-mono text-sm text-plum">
-                Your village
+                Examples
               </p>
 
               <h2 className="text-[1.375rem] font-bold leading-[1.25] md:text-[1.75rem]">
                 On the board
               </h2>
+
+              <p className="mt-2 max-w-xl leading-6 text-muted-foreground">
+                These example listings show how the board works. Real listings
+                will appear here once neighbours start posting.
+              </p>
             </div>
 
             <Link
@@ -105,6 +111,7 @@ export default function HomePage() {
         </section>
       </main>
 
+      <SiteFooter />
       <MobileNav current="home" />
     </div>
   );
