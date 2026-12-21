@@ -20,7 +20,7 @@ export function SignInForm({ next }: { next: string }) {
       <div role="status">
         <MailCheck className="size-8 text-garden" aria-hidden="true" />
 
-        <h2 className="mt-4 text-2xl font-semibold">Check your email</h2>
+        <h2 className="mt-4 text-2xl font-bold">Check your email</h2>
 
         <p className="mt-2 leading-7 text-muted-foreground">
           We sent a sign-in link to{" "}

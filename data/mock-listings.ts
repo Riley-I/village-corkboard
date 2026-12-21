@@ -3,6 +3,15 @@ import type { Enums } from "@/types/database";
 export type ListingType = Enums<"listing_type">;
 export type ExchangeType = Enums<"exchange_type">;
 
+export type ListingIcon =
+  | "produce"
+  | "plants"
+  | "preserves"
+  | "handmade"
+  | "baking"
+  | "eggs"
+  | "honey";
+
 export type Listing = {
   id: string;
   title: string;
@@ -14,7 +23,7 @@ export type Listing = {
   willTradeFor?: string;
   vouchCount: number;
   isNewNeighbour?: boolean;
-  emoji: string;
+  icon: ListingIcon;
 };
 
 export const mockListings: Listing[] = [
@@ -28,7 +37,7 @@ export const mockListings: Listing[] = [
     priceCents: 400,
     willTradeFor: "herbs",
     vouchCount: 5,
-    emoji: "🌱",
+    icon: "plants",
   },
   {
     id: "eggs",
@@ -39,7 +48,7 @@ export const mockListings: Listing[] = [
     exchangeType: "trade",
     willTradeFor: "baking or firewood",
     vouchCount: 12,
-    emoji: "🥚",
+    icon: "eggs",
   },
   {
     id: "honey",
@@ -49,7 +58,7 @@ export const mockListings: Listing[] = [
     type: "wanted",
     exchangeType: "open",
     vouchCount: 3,
-    emoji: "🍯",
+    icon: "honey",
   },
   {
     id: "tomatoes",
@@ -60,7 +69,7 @@ export const mockListings: Listing[] = [
     exchangeType: "free",
     vouchCount: 0,
     isNewNeighbour: true,
-    emoji: "🍅",
+    icon: "produce",
   },
   {
     id: "knitted-toques",
@@ -71,16 +80,17 @@ export const mockListings: Listing[] = [
     exchangeType: "sale",
     priceCents: 3500,
     vouchCount: 8,
-    emoji: "🧶",
+    icon: "handmade",
   },
   {
-    id: "garlic",
-    title: "Fresh garlic",
-    description: "Looking for a few locally grown garlic bulbs.",
+    id: "sourdough",
+    title: "Sourdough loaves",
+    description: "Baked Saturday mornings. Message me by Friday.",
     distance: 4.4,
-    type: "wanted",
-    exchangeType: "open",
+    type: "offer",
+    exchangeType: "sale",
+    priceCents: 900,
     vouchCount: 1,
-    emoji: "🧄",
+    icon: "baking",
   },
 ];

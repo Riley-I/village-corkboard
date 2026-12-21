@@ -35,7 +35,7 @@ export function MobileNav({ current }: MobileNavProps) {
           href="/post"
           className="flex flex-col items-center gap-1 text-xs font-medium text-garden"
         >
-          <span className="-mt-6 flex size-12 items-center justify-center rounded-full bg-garden text-paper shadow-lg">
+          <span className="-mt-6 flex size-12 items-center justify-center rounded-xl bg-garden text-paper shadow-lg">
             <Plus className="size-6" />
           </span>
 

@@ -33,7 +33,7 @@ export default async function ProfilePage() {
       <SiteHeader current="profile" />
 
       <main className="mx-auto max-w-md px-5 py-10 md:py-16">
-        <h1 className="text-4xl font-semibold tracking-tight">
+        <h1 className="text-4xl font-bold">
           {isNew ? "Welcome, neighbour" : "Your profile"}
         </h1>
 

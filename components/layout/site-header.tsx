@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 
@@ -16,14 +17,23 @@ export async function SiteHeader({ current }: SiteHeaderProps) {
   const user = await getCurrentUser();
 
   return (
-    <header className="border-b bg-paper">
+    <header className="border-b-2 border-garden/10 bg-paper">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 md:px-8">
         <Link
           href="/"
-          className="flex items-center text-garden"
+          className="flex items-center gap-2 text-garden"
           aria-label="Village Corkboard home"
         >
-          <span className="font-heading text-2xl font-semibold tracking-tight">
+          <Image
+            src="/brand/mark-simple.svg"
+            alt=""
+            width={40}
+            height={40}
+            priority
+            className="size-9 md:size-10"
+          />
+
+          <span className="font-heading text-xl font-bold leading-none tracking-tight md:text-2xl">
             Village Corkboard
           </span>
         </Link>

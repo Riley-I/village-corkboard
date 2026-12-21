@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -19,13 +20,22 @@ export default function HomePage() {
       <SiteHeader current="home" />
 
       <main>
-        <section className="mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
+        <section className="relative mx-auto max-w-6xl px-5 pb-8 pt-10 md:px-8 md:pb-10 md:pt-14">
+          <Image
+            src="/brand/mark.webp"
+            alt=""
+            width={256}
+            height={256}
+            priority
+            className="pointer-events-none absolute right-8 top-10 hidden w-56 -rotate-3 lg:block xl:w-64"
+          />
+
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
+            <p className="mb-3 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
               Grown, made and traded by your neighbours.
             </p>
 
-            <h1 className="max-w-xl text-4xl font-semibold leading-[1.05] tracking-tight text-soil sm:text-5xl md:text-[3.5rem]">
+            <h1 className="max-w-xl text-4xl font-bold leading-[1.05] text-soil sm:text-5xl md:text-[3.5rem]">
               See what&apos;s on the board nearby.
             </h1>
 
@@ -43,7 +53,7 @@ export default function HomePage() {
               />
 
               <Input
-                className="h-12 bg-paper pl-11"
+                className="h-12 rounded-xl bg-paper pl-11"
                 placeholder="Search your village..."
                 aria-label="Search your village"
               />
@@ -61,11 +71,11 @@ export default function HomePage() {
               aria-hidden="true"
             />
 
-            <span>Your village</span>
+            <span className="font-mono">Your village</span>
 
             <span aria-hidden="true">·</span>
 
-            <span>Within 15 km</span>
+            <span className="font-mono">Within 15 km</span>
           </div>
         </section>
 
@@ -74,11 +84,11 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-5 py-12 md:px-8">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
-              <p className="mb-1 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
+              <p className="mb-1 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
                 Your village
               </p>
 
-              <h2 className="text-3xl font-semibold tracking-tight">
+              <h2 className="text-3xl font-bold">
                 On the board
               </h2>
             </div>

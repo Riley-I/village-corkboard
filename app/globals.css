@@ -10,6 +10,7 @@
 
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -41,7 +42,8 @@
   --color-cream: var(--cream);
   --color-tomato: var(--tomato);
   --color-harvest: var(--harvest);
-  --color-berry: var(--berry);
+  --color-lavender: var(--lavender);
+  --color-plum: var(--plum);
   --color-soil: var(--soil);
   --color-paper: var(--paper);
 
@@ -56,14 +58,15 @@
 
 :root {
   /* Village Corkboard palette */
-  --garden: #365b3c;
-  --sage: #9daf91;
-  --cream: #f6f1e7;
-  --tomato: #d65d42;
-  --harvest: #e5b95c;
-  --berry: #62506d;
-  --soil: #382f28;
-  --paper: #fffdf8;
+  --garden: #0f3b2e; /* Forest */
+  --sage: #a7c49a;
+  --cream: #faf8f0;
+  --lavender: #c9b4e3; /* Decoration only: too pale for text */
+  --plum: #5f4391; /* Darker lavender, for text and buttons */
+  --harvest: #f2d66d;
+  --tomato: #e84d3c; /* Decoration only: too light for small text */
+  --soil: #0b2c22;
+  --paper: #fffefa;
 
   /* Semantic system */
   --background: var(--cream);
@@ -76,24 +79,24 @@
   --popover-foreground: var(--soil);
 
   --primary: var(--garden);
-  --primary-foreground: var(--paper);
+  --primary-foreground: var(--cream);
 
-  --secondary: #e5eadf;
+  --secondary: #e3ecdd;
   --secondary-foreground: var(--garden);
 
-  --muted: #ebe6dc;
-  --muted-foreground: #756b61;
+  --muted: #eef0e6;
+  --muted-foreground: #4f6259;
 
-  --accent: var(--tomato);
-  --accent-foreground: var(--paper);
+  --accent: var(--lavender);
+  --accent-foreground: var(--soil);
 
   --destructive: #b54132;
 
-  --border: #ddd5c8;
-  --input: #d6cec1;
-  --ring: var(--garden);
+  --border: #d9dfd2;
+  --input: #6f8478;
+  --ring: var(--plum);
 
-  --radius: 0.875rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -116,6 +119,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 
   button,
@@ -124,5 +128,9 @@
   textarea,
   select {
     font-family: var(--font-sans);
+  }
+
+  button {
+    font-family: var(--font-heading);
   }
 }

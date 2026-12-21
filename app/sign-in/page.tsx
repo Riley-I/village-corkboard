@@ -26,7 +26,7 @@ export default async function SignInPage({
       <SiteHeader />
 
       <main className="mx-auto max-w-md px-5 py-10 md:py-16">
-        <h1 className="text-4xl font-semibold tracking-tight">
+        <h1 className="text-4xl font-bold">
           Sign in or join
         </h1>
 

@@ -1,9 +1,5 @@
-import {
-  BadgeCheck,
-  Handshake,
-  HeartHandshake,
-  Users,
-} from "lucide-react";
+import { BadgeCheck, Handshake, HeartHandshake, Users } from "lucide-react";
+import Image from "next/image";
 
 const steps = [
   {
@@ -29,23 +25,35 @@ const steps = [
 export function GoodNeighbourSection() {
   return (
     <section
-      className="border-y bg-paper"
+      className="border-y-2 border-garden/10 bg-paper"
       aria-labelledby="good-neighbour-heading"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:px-8 lg:grid-cols-[1.6fr_1fr] lg:items-center">
         <div>
-          <p className="mb-1 text-sm font-semibold uppercase tracking-[0.16em] text-garden">
-            The Good Neighbour Record
-          </p>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/brand/good-neighbour.svg"
+              alt=""
+              width={72}
+              height={72}
+              className="size-16 shrink-0 md:size-[4.5rem]"
+            />
 
-          <h2
-            id="good-neighbour-heading"
-            className="text-3xl font-semibold tracking-tight"
-          >
-            Know who you&apos;re trading with.
-          </h2>
+            <div>
+              <p className="mb-1 font-mono text-sm font-medium uppercase tracking-[0.12em] text-plum">
+                The Good Neighbour Record
+              </p>
 
-          <p className="mt-3 max-w-xl leading-7 text-muted-foreground">
+              <h2
+                id="good-neighbour-heading"
+                className="text-3xl font-bold"
+              >
+                Know who you&apos;re trading with.
+              </h2>
+            </div>
+          </div>
+
+          <p className="mt-4 max-w-xl leading-7 text-muted-foreground">
             Every confirmed exchange builds your Good Neighbour Record, so you
             can buy, sell and trade with people your community trusts.
           </p>
@@ -55,7 +63,7 @@ export function GoodNeighbourSection() {
               <li key={title}>
                 <Icon className="size-6 text-garden" aria-hidden="true" />
 
-                <h3 className="mt-3 text-lg font-semibold">{title}</h3>
+                <h3 className="mt-3 text-lg font-bold">{title}</h3>
 
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">
                   {description}
@@ -66,10 +74,10 @@ export function GoodNeighbourSection() {
         </div>
 
         <figure>
-          <div className="rounded-xl border bg-background p-6 shadow-sm">
-            <p className="font-heading text-xl font-semibold">Maya</p>
+          <div className="rounded-xl border-2 border-garden/15 bg-background p-6">
+            <p className="font-heading text-xl font-bold">Maya</p>
 
-            <p className="text-sm text-muted-foreground">
+            <p className="font-mono text-sm text-muted-foreground">
               Rossland · Member since 2026
             </p>
 
@@ -97,7 +105,7 @@ export function GoodNeighbourSection() {
               {["As described", "On time", "Friendly"].map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full bg-secondary px-3 py-1 text-secondary-foreground"
+                  className="rounded-lg bg-lavender/45 px-3 py-1 text-soil"
                 >
                   {tag}
                 </li>
