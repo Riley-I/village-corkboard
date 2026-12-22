@@ -63,9 +63,11 @@ const sections: { heading: string; body: React.ReactNode }[] = [
     heading: "Where it's stored",
     body: (
       <p>
-        Your information is stored with Supabase and the site is hosted by
-        Vercel. Both are in the United States, so your information may be
-        accessed there under US law.
+        Your account, listings and messages are stored in Canada, in
+        Supabase&apos;s Canada (Central) data centre. The website itself runs
+        on Vercel in the United States, so information passes through US
+        servers while you use the site and may be accessed there under US
+        law.
       </p>
     ),
   },
@@ -104,7 +106,7 @@ export default function PrivacyPage() {
         </h1>
 
         <p className="mt-3 font-mono text-sm text-muted-foreground">
-          Updated December 21, 2026
+          Updated December 22, 2026
         </p>
 
         <p className="mt-6 leading-6">
