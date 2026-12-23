@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const allowIndexing = process.env.ALLOW_INDEXING === "true";
+
 const securityHeaders = [
   // Stop other sites from showing this one in a frame (clickjacking).
   { key: "X-Frame-Options", value: "DENY" },
@@ -11,6 +13,8 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   // Always use HTTPS. Subdomains are left out so cPanel and mail hosts keep working.
   { key: "Strict-Transport-Security", value: "max-age=63072000" },
+  // Until launch, ask search engines not to list anything, images included.
+  ...(allowIndexing ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
 ];
 
 const nextConfig: NextConfig = {

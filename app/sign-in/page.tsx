@@ -37,6 +37,13 @@ export default async function SignInPage({
           password to remember, and new neighbours can join the same way.
         </p>
 
+        {process.env.INVITE_ONLY === "true" && (
+          <p className="mt-4 rounded-lg border-2 border-garden/15 bg-paper p-4 leading-6">
+            Village Corkboard is invite-only while we test it. Use the email
+            address your invitation was sent to.
+          </p>
+        )}
+
         {error && (
           <p
             role="alert"

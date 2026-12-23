@@ -43,7 +43,12 @@ export async function sendSignInLink(
     options: { emailRedirectTo: new URL("/auth/confirm", siteUrl).href },
   });
 
-  if (error) {
+  // Sign-ups are switched off while the site is invite-only. Treat an
+  // uninvited address like any other, so nobody can test who has an account.
+  const notInvited =
+    error?.code === "signup_disabled" || error?.code === "otp_disabled";
+
+  if (error && !notInvited) {
     console.error("Sign-in email failed:", error.code ?? error.status);
 
     return {

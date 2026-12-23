@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { allowIndexing } from "@/lib/indexing";
 import { cn } from "@/lib/utils";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
   },
   description:
     "Buy, sell and trade things grown and made by your neighbours. Local food, plants and handmade goods, close to home.",
+  robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({
