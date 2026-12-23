@@ -1,10 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  MapPin,
-  Search,
-} from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -14,8 +10,16 @@ import { GoodNeighbourSection } from "@/components/trust/good-neighbour-section"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { mockListings } from "@/data/mock-listings";
+import { getCurrentUser } from "@/lib/auth";
+import { fetchListingCards } from "@/lib/listings";
+import { createClient } from "@/lib/supabase/server";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getCurrentUser();
+  const supabase = await createClient();
+  const { cards } = await fetchListingCards(supabase, user, { pageSize: 6 });
+  const showExamples = cards.length === 0;
+
   return (
     <div className="min-h-screen bg-background pb-24 md:pb-0">
       <SiteHeader current="home" />
@@ -46,7 +50,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-7 flex max-w-2xl flex-col gap-3 sm:flex-row">
+          <form
+            action="/browse"
+            role="search"
+            className="mt-7 flex max-w-2xl flex-col gap-3 sm:flex-row"
+          >
             <div className="relative flex-1">
               <Search
                 className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
@@ -54,30 +62,20 @@ export default function HomePage() {
               />
 
               <Input
+                type="search"
+                name="q"
+                maxLength={80}
                 className="h-12 rounded-xl bg-paper pl-11"
-                placeholder="Search your village..."
-                aria-label="Search your village"
+                placeholder="Eggs, seedlings, honey…"
+                aria-label="Search the board"
               />
             </div>
 
-            <Button size="lg">
-              Browse your village
+            <Button type="submit" size="lg">
+              Browse the board
               <ArrowRight />
             </Button>
-          </div>
-
-          <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin
-              className="size-4 text-garden"
-              aria-hidden="true"
-            />
-
-            <span className="font-mono">Your village</span>
-
-            <span aria-hidden="true">·</span>
-
-            <span className="font-mono">Within 15 km</span>
-          </div>
+          </form>
         </section>
 
         <GoodNeighbourSection />
@@ -86,17 +84,19 @@ export default function HomePage() {
           <div className="mb-5 flex items-end justify-between gap-4">
             <div>
               <p className="mb-1 font-mono text-sm text-plum">
-                Examples
+                {showExamples ? "Examples" : "Just posted"}
               </p>
 
               <h2 className="text-[1.375rem] font-bold leading-[1.25] md:text-[1.75rem]">
                 On the board
               </h2>
 
-              <p className="mt-2 max-w-xl leading-6 text-muted-foreground">
-                These example listings show how the board works. Real listings
-                will appear here once neighbours start posting.
-              </p>
+              {showExamples && (
+                <p className="mt-2 max-w-xl leading-6 text-muted-foreground">
+                  These example listings show how the board works. Real listings
+                  will appear here once neighbours start posting.
+                </p>
+              )}
             </div>
 
             <Link
@@ -107,7 +107,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <ListingGrid listings={mockListings} />
+          <ListingGrid listings={showExamples ? mockListings : cards} />
         </section>
       </main>
 

@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 type MobileNavProps = {
-  current?: "home" | "profile";
+  current?: "home" | "browse" | "post" | "messages" | "profile";
 };
 
 export function MobileNav({ current }: MobileNavProps) {
@@ -25,10 +25,11 @@ export function MobileNav({ current }: MobileNavProps) {
           active={current === "home"}
         />
 
-        <MobileNavItem href="/browse" icon={<Search />} label="Browse" />
+        <MobileNavItem href="/browse" icon={<Search />} label="Browse" active={current === "browse"} />
 
         <Link
           href="/post"
+          aria-current={current === "post" ? "page" : undefined}
           className="flex min-h-11 flex-col items-center gap-1 text-xs font-medium text-garden"
         >
           <span className="-mt-6 flex size-12 items-center justify-center rounded-xl border-2 border-paper bg-garden text-cream">
@@ -42,6 +43,7 @@ export function MobileNav({ current }: MobileNavProps) {
           href="/messages"
           icon={<MessageCircle />}
           label="Messages"
+          active={current === "messages"}
         />
 
         <MobileNavItem

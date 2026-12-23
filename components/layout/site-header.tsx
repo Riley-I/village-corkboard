@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 type SiteHeaderProps = {
-  current?: "home" | "profile";
+  current?: "home" | "browse" | "post" | "messages" | "profile";
 };
 
 const linkClass =
@@ -42,11 +42,11 @@ export async function SiteHeader({ current }: SiteHeaderProps) {
             Home
           </Link>
 
-          <Link className={linkClass} href="/browse">
+          <Link className={linkClass} href="/browse" aria-current={current === "browse" ? "page" : undefined}>
             Browse
           </Link>
 
-          <Link className={linkClass} href="/messages">
+          <Link className={linkClass} href="/messages" aria-current={current === "messages" ? "page" : undefined}>
             Messages
           </Link>
 
@@ -58,7 +58,7 @@ export async function SiteHeader({ current }: SiteHeaderProps) {
             {user ? "Profile" : "Sign in"}
           </Link>
 
-          <Link href="/post" className={cn(buttonVariants(), "gap-2 px-4")}>
+          <Link href="/post" aria-current={current === "post" ? "page" : undefined} className={cn(buttonVariants(), "gap-2 px-4")}>
             <Plus className="size-4" aria-hidden="true" />
             Post a listing
           </Link>
