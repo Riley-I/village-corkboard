@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { allowIndexing } from "@/lib/indexing";
-
+/**
+ * Crawling is always allowed, even before launch: search engines have to
+ * open a page to see its noindex. That is set in app/layout.tsx and
+ * next.config.ts, and stays on until ALLOW_INDEXING=true.
+ */
 export default function robots(): MetadataRoute.Robots {
-  return allowIndexing
-    ? { rules: { userAgent: "*", allow: "/" } }
-    : { rules: { userAgent: "*", disallow: "/" } };
+  return { rules: { userAgent: "*", allow: "/" } };
 }
