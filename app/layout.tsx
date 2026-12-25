@@ -41,7 +41,15 @@ export default function RootLayout({
         plexMono.variable
       )}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <p
+          role="note"
+          className="bg-harvest px-4 py-2 text-center text-sm font-medium text-soil"
+        >
+          Demo site: a portfolio project by RileyIDesign.
+        </p>
+        {children}
+      </body>
     </html>
   );
 }
